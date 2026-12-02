@@ -3,7 +3,7 @@
    Estrategia: Cache First con fallback a red
    =============================================== */
 
-const CACHE_NAME = 'calculadora-v1.10';
+const CACHE_NAME = 'calculadora-v1.11';
 
 const BASE = self.location.pathname.replace(/sw\.js$/, '');
 
@@ -44,7 +44,7 @@ self.addEventListener('activate', event => {
     caches.keys().then(keys =>
       Promise.all(
         keys
-          .filter(key => key !== CACHE_NAME)
+          .filter(key => key.startsWith('calculadora-v') && key !== CACHE_NAME)
           .map(key => {
             console.log('[SW] Eliminando caché vieja:', key);
             return caches.delete(key);

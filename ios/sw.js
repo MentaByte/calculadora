@@ -3,7 +3,7 @@
    Versión iOS: optimizado para Safari/WebKit
    =============================================== */
 
-const CACHE_NAME = 'calculadora-ios-v1.0';
+const CACHE_NAME = 'calculadora-ios-v1.1';
 
 const BASE = self.location.pathname.replace(/sw\.js$/, '');
 
@@ -44,7 +44,7 @@ self.addEventListener('activate', event => {
     caches.keys().then(keys =>
       Promise.all(
         keys
-          .filter(key => key !== CACHE_NAME)
+          .filter(key => key.startsWith('calculadora-ios-') && key !== CACHE_NAME)
           .map(key => {
             console.log('[iOS SW] Eliminando caché vieja:', key);
             return caches.delete(key);
