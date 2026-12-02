@@ -11,6 +11,10 @@ calculadora/
 ├── sw.js                # Service Worker (Android)
 ├── icon-192.png
 ├── icon-512.png
+├── especial/            # Versión especial: forzaje según la hora
+│   ├── index.html
+│   ├── manifest.json
+│   └── sw.js
 └── ios/
     ├── index.html       # Calculadora (skin iOS)
     ├── manifest.json    # Configuración PWA (iOS)
@@ -42,6 +46,18 @@ Presiona el botón **⚙️** para acceder al menú de configuración:
 5. **📱 Apariencia iPhone** (solo en la versión Android): alterna entre el skin Android y un preset estilo iOS.
 
 Toda la configuración se guarda automáticamente y se restaura al abrir la app. Botón "Restaurar" para volver a los valores por defecto.
+
+## 🕒 Versión especial (`/especial/`)
+
+Igual a la calculadora Android, pero el número a forzar cambia solo según la hora del celular:
+
+| Hora | Número | Cliente |
+|---|---|---|
+| Hasta las 6:00 pm | 28330 | Dental 83 |
+| 6:00 pm – 8:30 pm | 7825 | Liberty |
+| Desde las 8:30 pm | 552031 | BDI Invest |
+
+En el menu ⚙️ se elige **🕒 Automático** (según la hora), uno de los tres números fijos, o se escribe uno manual como siempre. El número se fija en el momento de presionar `-`, así que no cambia en mitad de un truco. Guarda su configuración aparte (`calcSettingsEspecial`) y se instala como una app independiente.
 
 ## 🔧 Diferencias con `calculadora-auth`
 
