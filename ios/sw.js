@@ -3,7 +3,7 @@
    Versión iOS: optimizado para Safari/WebKit
    =============================================== */
 
-const CACHE_NAME = 'calculadora-ios-v1.3';
+const CACHE_NAME = 'calculadora-ios-v1.4';
 
 const BASE = self.location.pathname.replace(/sw\.js$/, '');
 
@@ -24,7 +24,7 @@ self.addEventListener('install', event => {
       console.log('[iOS SW] Precacheando archivos...');
       return Promise.allSettled(
         PRECACHE.map(url =>
-          cache.add(url).catch(err =>
+          cache.add(new Request(url, { cache: 'reload' })).catch(err =>
             console.warn('[iOS SW] No se pudo cachear:', url, err)
           )
         )
