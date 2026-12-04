@@ -471,6 +471,193 @@
       font-size: 16px;
     }
 
+    /* ----- Forzaje manual / por horario ----- */
+    .mode-tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .mode-tab,
+    .preset-btn,
+    .add-row-btn,
+    .fr-del {
+      aspect-ratio: auto;
+      height: auto;
+      width: auto;
+      border-radius: 8px;
+      font-family: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mode-tab {
+      flex: 1;
+      padding: 10px 6px;
+      background: #fff;
+      border: 2px solid #e0d6a0;
+      color: #6b5f00;
+      font-size: 14px;
+    }
+
+    .mode-tab.active,
+    .mode-tab.active:active {
+      background: #6b5f00;
+      border-color: #6b5f00;
+      color: #fff;
+    }
+
+    .preset-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .preset-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      padding: 9px 12px;
+      background: #fff;
+      border: 2px solid #e0d6a0;
+      font-size: 15px;
+      font-weight: normal;
+      color: #333;
+      text-align: left;
+    }
+
+    .preset-btn:active,
+    .mode-tab:active,
+    .add-row-btn:active {
+      background: #fff8dc;
+      transform: scale(0.98);
+    }
+
+    .preset-num {
+      font-weight: 700;
+      font-family: monospace;
+      font-size: 16px;
+    }
+
+    .preset-tag {
+      font-size: 13px;
+      color: #6b5f00;
+      font-weight: 600;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .preset-btn.active,
+    .preset-btn.active:active {
+      background: #6b5f00;
+      border-color: #6b5f00;
+      color: #fff;
+    }
+
+    .preset-btn.active .preset-tag {
+      color: #fff3cd;
+    }
+
+    .auto-info {
+      font-size: 13px;
+      line-height: 1.6;
+      color: #5a5000;
+      background: rgba(255,255,255,0.7);
+      border-radius: 6px;
+      padding: 8px 10px;
+    }
+
+    .auto-info b {
+      font-family: monospace;
+      font-size: 14px;
+    }
+
+    .auto-info .now {
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
+    .auto-info .warn {
+      color: #c62828;
+      font-weight: 600;
+    }
+
+    .menu-item.list-box {
+      background: #faf7ea;
+      border: 1px solid #e0d6a0;
+      padding: 12px;
+      border-radius: 10px;
+    }
+
+    .list-hint {
+      font-size: 12px;
+      color: #777;
+      line-height: 1.4;
+      margin: -4px 0 10px;
+    }
+
+    .force-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 38px;
+      gap: 6px;
+      padding: 8px 0;
+      border-top: 1px solid #ece4bf;
+    }
+
+    .force-row:first-child {
+      border-top: none;
+      padding-top: 0;
+    }
+
+    .menu-item .force-row input {
+      padding: 8px;
+      font-size: 14px;
+      min-width: 0;
+    }
+
+    .menu-item .force-row input.fr-label {
+      grid-column: 1 / 3;
+    }
+
+    .menu-item .force-row input.fr-from {
+      width: 100%;
+      padding: 8px 6px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      background: #fff;
+      font-family: inherit;
+      box-sizing: border-box;
+    }
+
+    .fr-del {
+      background: #fdecea;
+      color: #c62828;
+      border: none;
+      font-size: 15px;
+      padding: 0;
+    }
+
+    .add-row-btn {
+      width: 100%;
+      margin-top: 8px;
+      padding: 10px;
+      background: #fff;
+      border: 2px dashed #b8a84a;
+      color: #6b5f00;
+      font-size: 14px;
+    }
+
+    .list-empty {
+      font-size: 13px;
+      color: #999;
+      text-align: center;
+      padding: 6px 0;
+    }
+
     .clear-operation-btn {
       width: 100%;
       aspect-ratio: auto;
@@ -556,8 +743,23 @@
 
       <div class="menu-item primary">
         <label>⭐ Número a forzar:</label>
-        <input type="number" id="forcedNumber" placeholder="Ingresa número a forzar" step="0.01">
+        <div class="mode-tabs">
+          <button type="button" class="mode-tab" data-mode="manual" onclick="selectForceMode('manual')">✏️ Manual</button>
+          <button type="button" class="mode-tab" data-mode="horario" onclick="selectForceMode('horario')">🕒 Por horario</button>
+        </div>
+        <div id="manualBox">
+          <input type="number" id="forcedNumber" placeholder="Ingresa número a forzar" step="0.01" oninput="renderForceMenu()">
+          <div class="preset-list" id="quickList"></div>
+        </div>
+        <div class="auto-info" id="horarioInfo"></div>
         <button class="clear-operation-btn" onclick="clearCurrentOperation()">🗑️ Borrar suma actual</button>
+      </div>
+
+      <div class="menu-item list-box">
+        <label>📋 Números y franjas horarias</label>
+        <div class="list-hint">En modo <b>Por horario</b>, cada número se fuerza desde su hora hasta que empieza la siguiente franja. Sin hora, queda solo como acceso rápido en modo Manual.</div>
+        <div id="forceList"></div>
+        <button type="button" class="add-row-btn" onclick="addForceRow()">➕ Agregar número</button>
       </div>
 
       <div class="menu-item">
@@ -755,6 +957,155 @@
       return isNaN(n) ? null : n;
     }
 
+    // ================================================
+    // FORZAJE MANUAL / POR HORARIO
+    // ================================================
+    // settings.forceMode: 'manual' | 'horario'
+    // settings.forceList: [{ from: 'HH:MM' | '', num: '28330', label: 'Dental 83' }]
+
+    function timeToMinutes(t) {
+      const m = /^(\d{1,2}):(\d{2})/.exec(t || '');
+      return m ? Number(m[1]) * 60 + Number(m[2]) : null;
+    }
+
+    function formatTime(t) {
+      const mins = timeToMinutes(t);
+      if (mins === null) return '';
+      let h = Math.floor(mins / 60), m = mins % 60;
+      const ampm = h < 12 ? 'am' : 'pm';
+      h = h % 12 || 12;
+      return h + ':' + String(m).padStart(2, '0') + ' ' + ampm;
+    }
+
+    // Franjas válidas (con hora y número), ordenadas por hora de inicio
+    function scheduleEntries(list) {
+      return (list || [])
+        .map(e => ({ ...e, mins: timeToMinutes(e.from), value: parseForced(e.num) }))
+        .filter(e => e.mins !== null && e.value !== null)
+        .sort((a, b) => a.mins - b.mins);
+    }
+
+    // Franja activa: la última que ya empezó hoy; antes de la primera, sigue la última de ayer
+    function activeEntry(list, date) {
+      const entries = scheduleEntries(list);
+      if (!entries.length) return null;
+      const d = date || new Date();
+      const now = d.getHours() * 60 + d.getMinutes();
+      let active = entries[entries.length - 1];
+      for (const e of entries) if (e.mins <= now) active = e;
+      return active;
+    }
+
+    // Número forzado efectivo según el modo guardado
+    function resolveForced(settings) {
+      if (settings.forceMode === 'horario') {
+        const e = activeEntry(settings.forceList);
+        return e ? e.value : null;
+      }
+      return parseForced(settings.forcedNumber);
+    }
+
+    // Recalcular el número forzado (no cambia en mitad de un truco)
+    function refreshForced() {
+      if (typeof trapMode !== 'undefined' && trapMode) return;
+      window.forced = resolveForced(loadSettings());
+      updateEqualButton();
+    }
+
+    // Estado del menú (se guarda al pulsar Guardar)
+    let menuForceMode = 'manual';
+    let menuForceList = [];
+
+    function el(tag, props, children) {
+      const node = document.createElement(tag);
+      Object.assign(node, props || {});
+      (children || []).forEach(c => node.appendChild(typeof c === 'string' ? document.createTextNode(c) : c));
+      return node;
+    }
+
+    // Filas editables de números / franjas
+    function renderForceList() {
+      const box = document.getElementById('forceList');
+      box.innerHTML = '';
+      if (!menuForceList.length) {
+        box.appendChild(el('div', { className: 'list-empty', textContent: 'Todavía no hay números guardados' }));
+      }
+      menuForceList.forEach((entry, i) => {
+        const from = el('input', { type: 'time', className: 'fr-from', value: entry.from || '' });
+        const num = el('input', { type: 'number', className: 'fr-num', placeholder: 'Número', step: '0.01', value: entry.num || '' });
+        const label = el('input', { type: 'text', className: 'fr-label', placeholder: 'Nombre (ej. Dental 83)', value: entry.label || '' });
+        const del = el('button', { type: 'button', className: 'fr-del', textContent: '✕', title: 'Eliminar' });
+        from.oninput = () => { entry.from = from.value; renderForceMenu(); };
+        num.oninput = () => { entry.num = num.value; renderForceMenu(); };
+        label.oninput = () => { entry.label = label.value; renderForceMenu(); };
+        del.onclick = () => { menuForceList.splice(i, 1); renderForceList(); };
+        box.appendChild(el('div', { className: 'force-row' }, [from, num, del, label]));
+      });
+      renderForceMenu();
+    }
+
+    window.addForceRow = function() {
+      menuForceList.push({ from: '', num: '', label: '' });
+      renderForceList();
+      const rows = document.querySelectorAll('#forceList .fr-num');
+      if (rows.length) rows[rows.length - 1].focus();
+    }
+
+    // Parte superior: pestañas, accesos rápidos y resumen del horario
+    function renderForceMenu() {
+      document.querySelectorAll('.mode-tab').forEach(t =>
+        t.classList.toggle('active', t.dataset.mode === menuForceMode));
+
+      const isManual = menuForceMode === 'manual';
+      document.getElementById('manualBox').style.display = isManual ? '' : 'none';
+      const info = document.getElementById('horarioInfo');
+      info.style.display = isManual ? 'none' : '';
+
+      // Accesos rápidos (modo manual)
+      const quick = document.getElementById('quickList');
+      quick.innerHTML = '';
+      const manualVal = document.getElementById('forcedNumber').value.trim();
+      menuForceList.filter(e => parseForced(e.num) !== null).forEach(e => {
+        const btn = el('button', { type: 'button', className: 'preset-btn' }, [
+          el('span', { className: 'preset-num', textContent: e.num }),
+          el('span', { className: 'preset-tag', textContent: e.label || '' })
+        ]);
+        if (manualVal !== '' && Number(manualVal) === Number(e.num)) btn.classList.add('active');
+        btn.onclick = () => { document.getElementById('forcedNumber').value = e.num; renderForceMenu(); };
+        quick.appendChild(btn);
+      });
+
+      // Resumen del horario
+      if (!isManual) {
+        info.innerHTML = '';
+        const entries = scheduleEntries(menuForceList);
+        if (!entries.length) {
+          info.appendChild(el('div', { className: 'warn', textContent: '⚠ Agrega abajo al menos un número con su hora de inicio.' }));
+          return;
+        }
+        const now = activeEntry(menuForceList);
+        info.appendChild(el('div', { className: 'now' }, [
+          '🕒 Ahora fuerza: ', el('b', { textContent: now.num }), now.label ? ' (' + now.label + ')' : ''
+        ]));
+        entries.forEach(e => {
+          info.appendChild(el('div', {}, [
+            'Desde ' + formatTime(e.from) + ' → ', el('b', { textContent: e.num }), e.label ? ' ' + e.label : ''
+          ]));
+        });
+      }
+    }
+
+    window.selectForceMode = function(mode) {
+      menuForceMode = mode;
+      renderForceMenu();
+    }
+
+    // Mantener el número al día si la app queda abierta o vuelve del fondo
+    setInterval(refreshForced, 30000);
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) refreshForced();
+    });
+
     // Botón = rojo si no hay número forzado
     function updateEqualButton() {
       const btn = document.querySelector('button.equal');
@@ -831,6 +1182,9 @@
 
       // Número forzado
       document.getElementById('forcedNumber').value = settings.forcedNumber ?? '';
+      menuForceMode = settings.forceMode === 'horario' ? 'horario' : 'manual';
+      menuForceList = (settings.forceList || []).map(e => ({ from: e.from || '', num: e.num ?? '', label: e.label || '' }));
+      renderForceList();
 
       // Colores con HEX
       document.getElementById('numBgColor').value = settings.numBgColor;
@@ -887,6 +1241,11 @@
     function getFormSettings() {
       return {
         forcedNumber: document.getElementById('forcedNumber').value,
+        forceMode: menuForceMode,
+        forceList: menuForceList
+          .filter(e => String(e.num).trim() !== '')
+          .map(e => ({ from: e.from || '', num: String(e.num).trim(), label: (e.label || '').trim() }))
+          .sort((a, b) => (timeToMinutes(a.from) ?? 9999) - (timeToMinutes(b.from) ?? 9999)),
         numBgColor: document.getElementById('numBgColor').value,
         specialBgColor: document.getElementById('specialBgColor').value,
         equalBgColor: document.getElementById('equalBgColor').value,
@@ -938,12 +1297,10 @@
 
     window.saveSettings = function() {
       const settings = getFormSettings();
-      const forcedValue = settings.forcedNumber;
-
       localStorage.setItem('calcSettings', JSON.stringify(settings));
 
       // Actualizar el número forzado globalmente
-      window.forced = parseForced(forcedValue);
+      window.forced = resolveForced(settings);
 
       applySettings(settings);
       updateEqualButton();
@@ -954,10 +1311,12 @@
     window.resetSettings = function() {
       if (!confirm('¿Restaurar configuración por defecto?')) return;
 
-      localStorage.removeItem('calcSettings');
+      const keptList = loadSettings().forceList || [];
 
       const defaults = {
         forcedNumber: '',
+        forceMode: 'manual',
+        forceList: [],
         numBgColor: '#fbd9d7',
         specialBgColor: '#f9b9b6',
         equalBgColor: '#6b5f00',
@@ -972,6 +1331,10 @@
         iphoneStyle: false
       };
 
+      // Conservar la lista de números y franjas
+      defaults.forceList = keptList;
+      localStorage.setItem('calcSettings', JSON.stringify(defaults));
+
       applySettings(defaults);
       window.forced = null;
       updateEqualButton();
@@ -983,11 +1346,18 @@
       const saved = localStorage.getItem('calcSettings');
 
       if (saved) {
-        try { return JSON.parse(saved); } catch (e) { /* datos corruptos: usar defaults */ }
+        try {
+          const parsed = JSON.parse(saved);
+          if (!Array.isArray(parsed.forceList)) parsed.forceList = [];
+          if (parsed.forceMode !== 'horario') parsed.forceMode = 'manual';
+          return parsed;
+        } catch (e) { /* datos corruptos: usar defaults */ }
       }
 
       return {
         forcedNumber: '',
+        forceMode: 'manual',
+        forceList: [],
         numBgColor: '#fbd9d7',
         specialBgColor: '#f9b9b6',
         equalBgColor: '#6b5f00',
@@ -1070,7 +1440,7 @@
       applySettings(settings);
 
       // Cargar número forzado si existe
-      window.forced = parseForced(settings.forcedNumber);
+      window.forced = resolveForced(settings);
       updateEqualButton();
 
       // Mostrar banner de instalación si aplica
@@ -1237,6 +1607,7 @@
 
     function activateTrap() {
       if (trapLocked || justCalculated) return;
+      if (!trapMode) refreshForced(); // fija el número (según la hora) al iniciar el truco
       trapMode = true;
       currentOperation += "+";
       justCalculated = false;
