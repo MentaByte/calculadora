@@ -3,7 +3,7 @@
    Estrategia: Cache First con fallback a red
    =============================================== */
 
-const CACHE_NAME = 'calculadora-v1.13';
+const CACHE_NAME = 'calculadora-v1.14';
 
 const BASE = self.location.pathname.replace(/sw\.js$/, '');
 
@@ -24,7 +24,7 @@ self.addEventListener('install', event => {
       console.log('[SW] Precacheando archivos...');
       return Promise.allSettled(
         PRECACHE.map(url =>
-          cache.add(url).catch(err =>
+          cache.add(new Request(url, { cache: 'reload' })).catch(err =>
             console.warn('[SW] No se pudo cachear:', url, err)
           )
         )
