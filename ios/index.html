@@ -919,6 +919,12 @@
     let operation = document.getElementById("operation");
     let result = document.getElementById("result");
     let currentOperation = "";
+
+    // Evaluar la operación quitando ceros a la izquierda (0500 → 500).
+    // Sin esto, JavaScript lee "0500" como número octal (= 320).
+    function calcEval(expr) {
+      return eval(String(expr).replace(/(^|[^\d.])0+(?=\d)/g, '$1'));
+    }
     let trapMode = false;
     let trapLocked = false;
     window.forced = null;
@@ -934,7 +940,7 @@
         if (ind) ind.classList.remove('show');
       }
       if (window.forced !== null && window.forced !== undefined) {
-        const currentValue = eval(currentOperation.replace(/\+$/, "")) || 0;
+        const currentValue = calcEval(currentOperation.replace(/\+$/, "")) || 0;
         const needed = window.forced - currentValue;
         const digits = Math.abs(needed).toString().replace('.', '').length;
         if (digits >= 1 && digits <= 9) {
@@ -952,7 +958,7 @@
       }
       try {
         let expr = currentOperation.replace(/[+\-×÷.]$/, "");
-        let calcResult = eval(expr);
+        let calcResult = calcEval(expr);
         if (!isNaN(calcResult)) {
           result.textContent = Number(calcResult).toLocaleString("es-CO");
         } else {
@@ -1025,7 +1031,7 @@
     }
 
     function showTrapResult() {
-      let actual = eval(currentOperation.replace(/\+$/, "")) || 0;
+      let actual = calcEval(currentOperation.replace(/\+$/, "")) || 0;
       if (window.forced !== null && window.forced !== undefined) {
         let needed = window.forced - actual;
         currentOperation += needed;
@@ -1038,7 +1044,7 @@
 
     function calculate() {
       try {
-        let calcResult = eval(currentOperation);
+        let calcResult = calcEval(currentOperation);
         lastOperation = currentOperation;
         lastPartialVisible = partialVisible;
         lastResultText = result.textContent;

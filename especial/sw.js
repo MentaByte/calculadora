@@ -3,7 +3,7 @@
    Estrategia: Cache First con fallback a red
    =============================================== */
 
-const CACHE_NAME = 'calculadora-especial-v1.0';
+const CACHE_NAME = 'calculadora-especial-v1.1';
 
 const BASE = self.location.pathname.replace(/sw\.js$/, '');
 
