@@ -791,8 +791,8 @@
           <div class="fecha-row">
             <label for="dateHourFormat">Hora</label>
             <select id="dateHourFormat" onchange="renderForceMenu()">
-              <option value="24">24 horas (15:30 → 15)</option>
               <option value="12">12 horas (15:30 → 3)</option>
+              <option value="24">24 horas (15:30 → 15)</option>
             </select>
           </div>
           <div class="auto-info" id="fechaInfo"></div>
@@ -1007,7 +1007,7 @@
     // ================================================
     // settings.forceMode: 'manual' | 'horario' | 'fecha'
     // settings.dateOffset: 2 | 3 | 4 (minutos a adelantar en modo fecha)
-    // settings.dateHourFormat: '24' | '12'
+    // settings.dateHourFormat: '12' (por defecto) | '24'
     // settings.forceList: [{ from: 'HH:MM' | '', num: '28330', label: 'Dental 83' }]
 
     function timeToMinutes(t) {
@@ -1049,7 +1049,7 @@
       const d = new Date((date || new Date()).getTime() + (Number(offsetMin) || 0) * 60000);
       const pad = n => String(n).padStart(2, '0');
       let h = d.getHours();
-      if (String(hourFormat) === '12') h = h % 12 || 12;
+      if (String(hourFormat) !== '24') h = h % 12 || 12;
       return pad(d.getDate()) + pad(d.getMonth() + 1) + String(h) + pad(d.getMinutes());
     }
 
@@ -1275,7 +1275,7 @@
       document.getElementById('forcedNumber').value = settings.forcedNumber ?? '';
       menuForceMode = ['horario', 'fecha'].includes(settings.forceMode) ? settings.forceMode : 'manual';
       document.getElementById('dateOffset').value = String(normalizeOffset(settings.dateOffset));
-      document.getElementById('dateHourFormat').value = settings.dateHourFormat === '12' ? '12' : '24';
+      document.getElementById('dateHourFormat').value = settings.dateHourFormat === '24' ? '24' : '12';
       menuForceList = (settings.forceList || []).map(e => ({ from: e.from || '', num: e.num ?? '', label: e.label || '' }));
       renderForceList();
 
@@ -1412,7 +1412,7 @@
         forcedNumber: '',
         forceMode: 'manual',
         dateOffset: 2,
-        dateHourFormat: '24',
+        dateHourFormat: '12',
         forceList: [],
         numBgColor: '#fbd9d7',
         specialBgColor: '#f9b9b6',
