@@ -34,6 +34,9 @@ Presiona el botón **⚙️** para acceder al menú de configuración:
 1. **⭐ Número a forzar** — define qué número mostrará el botón `=` al presionar `-` y luego cualquier dígito. Dos modos:
    - **✏️ Manual:** escribes el número o tocas uno de tus números guardados.
    - **🕒 Por horario:** el número cambia solo según la hora del celular.
+   - **📅 Fecha y hora:** fuerza la fecha y hora del momento en que aparece el número, adelantada 2, 3 o 4 minutos, en formato `DDMMHHMM`. La hora va sin cero adelante y por defecto en formato 12 h (17/12 a las 9:05 + 2 min → `1712907`; a las 15:30 + 2 min → `1712332`). También se puede elegir 24 h. Los días 01–09 salen sin el 0 inicial.
+
+   Antes de presionar `-` la calculadora funciona normal: `=` da el resultado y se puede seguir calculando, y `×` y `÷` también funcionan (el forzaje cuadra con sumas y multiplicaciones, ej. `23×45+12 - …`).
 2. **📋 Números y franjas horarias** — lista de números con nombre (ej. *28330 · Dental 83*) y hora de inicio opcional. En modo Por horario, cada número se fuerza desde su hora hasta que empieza la siguiente franja (antes de la primera franja del día sigue la última de la noche anterior). Los números sin hora sirven como acceso rápido en modo Manual. El número se fija al presionar `-`, así que no cambia en mitad de un truco.
 3. **🎨 Personalización de colores** — botones numéricos, de signos, botón igual, fondo y fuente.
 4. **🔤 Fuente** y **📏 Tamaño de fuente** (display y botones).
